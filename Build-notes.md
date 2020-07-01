@@ -86,6 +86,29 @@ rpm/dhd/helpers/build_packages.sh --mw=https://git.sailfishos.org/mer-core/nfcd.
 
 Then try running rpm/dhd/helpers/build_packages.sh --mw (I don't know if it is required to run this command again after building with nfcd, but doing it anyway)
 
-Progress till: rpm/dhd/helpers/build_packages.sh --gg
+Running rpm/dhd/helpers/build_packages.sh --version returns error, so run this
 
-Running rpm/dhd/helpers/build_packages.sh --version returns error
+sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -R -msdk-install zypper in droid-config-$DEVICE -ofono-configs-mer
+
+8.4  Building the Image with MIC
+
+In case there is an error about missing modprobe, run this
+
+zypper in kmod
+
+If there is an error about missing dummy_netd:
+
+repo problem: nothing provides dummy_netd needed by pattern:jolla-hw-adaptation-jasmine_sprout-1-202007012102.noarch
+
+git clone https://github.com/mer-hybris/dummy_netd    to /hybris/mw/    also add these changes to make it compile https://github.com/mer-hybris/dummy_netd/pull/1/commits/0d9157fa918d441974c6aaf2d0de1fc2bfeb8177
+
+rpm/dhd/helpers/build_packages.sh --mw=dummy_netd
+
+If there is an error about missing RELEASE variable in ~/.hadk.env , add these to the file
+
+export RELEASE=3.3.0.16
+export EXTRA_NAME=--my1
+
+repo problem: pulseaudio-modules-droid-glue missing
+
+rpm/dhd/helpers/build_packages.sh --mw=pulseaudio-modules-droid-glue    ????
