@@ -80,6 +80,12 @@ sdk-manage target install xiaomi-jasmine_sprout-armv7hl http://releases.sailfish
 
 If you do so, for some reason, "sb2 -t $VENDOR-$DEVICE-$PORT_ARCH gcc main.c -o test" does not work
 
-Progress till: rpm/dhd/helpers/build_packages.sh --configs
+If running rpm/dhd/helpers/build_packages.sh --mw returns error, follow this:
 
-Running rpm/dhd/helpers/build_packages.sh --mw returns error.
+rpm/dhd/helpers/build_packages.sh --mw=https://git.sailfishos.org/mer-core/nfcd.git
+
+Then try running rpm/dhd/helpers/build_packages.sh --mw (I don't know if it is required to run this command again after building with nfcd, but doing it anyway)
+
+Progress till: rpm/dhd/helpers/build_packages.sh --gg
+
+Running rpm/dhd/helpers/build_packages.sh --version returns error
