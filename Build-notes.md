@@ -123,7 +123,3 @@ If there is an error about missing RELEASE variable in ~/.hadk.env , add these t
 export RELEASE=3.3.0.16
 
 export EXTRA_NAME=--my1
-
-repo problem: pulseaudio-modules-droid-glue missing
-
-rpm/dhd/helpers/build_packages.sh --mw=pulseaudio-modules-droid-glue    ????
