@@ -56,7 +56,7 @@ hybris-patches/apply-patches.sh --mb
 
 cd hybris/droid-configs/sparse/usr/libexec/droid-hybris/system/etc/init
 
-rm rm disabled_services.rc
+rm disabled_services.rc
 
 wget https://github.com/sailfishos-oneplus5/droid-config-cheeseburger/raw/hybris-16.0/sparse/usr/libexec/droid-hybris/system/etc/init/disabled_services.rc
 
