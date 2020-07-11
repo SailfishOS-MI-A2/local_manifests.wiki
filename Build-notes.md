@@ -104,6 +104,20 @@ Running rpm/dhd/helpers/build_packages.sh --version returns error, so run this
 
 sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -R -msdk-install zypper in droid-config-$DEVICE -ofono-configs-mer
 
+For fingerprint we need this
+
+[HADK]
+
+git clone https://github.com/piggz/sailfish-fpd-community.git hybris/mw/sailfish-fpd-community && source build/envsetup.sh && git clone https://github.com/erfanoabdi/fake_crypt.git external/fake_crypt && export USE_CCACHE=1 && breakfast $DEVICE && make libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh
+
+[SDK]
+
+rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-biometry-fp.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-fake-crypt.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community
+
+For Slot Switcher App
+
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/Switch-My-Slot-SailfishOS
+
 8.4  Building the Image with MIC
 
 In case there is an error about missing modprobe, run this
@@ -114,9 +128,11 @@ If there is an error about missing dummy_netd:
 
 repo problem: nothing provides dummy_netd needed by pattern:jolla-hw-adaptation-jasmine_sprout-1-202007012102.noarch
 
-git clone https://github.com/mer-hybris/dummy_netd    to /hybris/mw/    also add these changes to make it compile https://github.com/mer-hybris/dummy_netd/pull/1/commits/0d9157fa918d441974c6aaf2d0de1fc2bfeb8177
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/dummy_netd
 
-rpm/dhd/helpers/build_packages.sh --mw=dummy_netd
+If nfcd gives error about old libraries we can build old version
+
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/nfcd-frozen
 
 If there is an error about missing RELEASE variable in ~/.hadk.env , add these to the file
 
