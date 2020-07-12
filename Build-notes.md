@@ -118,6 +118,10 @@ For Slot Switcher App
 
 rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/Switch-My-Slot-SailfishOS
 
+For ambience-holiday
+
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/ambience-holiday
+
 8.4  Building the Image with MIC
 
 In case there is an error about missing modprobe, run this
