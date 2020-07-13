@@ -142,7 +142,7 @@ If there is an error about missing RELEASE variable in ~/.hadk.env , add these t
 
 export RELEASE=3.3.0.16
 
-export EXTRA_NAME=--my1
+export EXTRA_NAME=-shouko
 
 
 
@@ -150,23 +150,22 @@ export EXTRA_NAME=--my1
 
 
 
-Bugs:
+## Bugs:
 
-Possibily more battery drain
+- Possibily more battery drain
 
+- Double tap to wake causes touch not to register after wakeup and reboot
 
-Double tap to wake causes touch not to register after wakeup and reboot
+- Bluebinder starts to early and needs to be started manully again
 
-Bluebinder starts to early and needs to be started manully again
+- Video recording breaks camera and user is forced to reboot if they want to use camera again
 
-Video recording breaks camera and user is forced to reboot if they want to use camera again
+- SSH over USB is broken if MTP is fixed
 
-SSH over USB is broken if MTP is fixed
+- Some codecs don't work i.e. some telegram videos don't work at all
 
-Some codecs don't work i.e. some telegram videos don't work at all
-
-When phone starts screen is black/blank. Also screen stays awake unless you press power button to suspend the phone and wake up the phone again.
+- When phone starts screen is black/blank. Also screen stays awake unless you press power button to suspend the phone and wake up the phone again.
 
 Others:
 
-No bootanimation so that screen stays on boot splash during entire boot sequence?
+- No bootanimation so that screen stays on boot splash during entire boot sequence? I am unsure if SFOS devices even have it.
