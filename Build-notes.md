@@ -28,7 +28,7 @@ repo init -u git://github.com/mer-hybris/android.git -b hybris-16.0 --depth=1
 
 --depth=1 will save data
 
-wget https://github.com/SailfishOS-MI-A2/local_manifests/raw/master/jasmine_sprout.xml -O ~/hadk/.repo/local_manifests
+wget https://github.com/SailfishOS-MI-A2/local_manifests/raw/master/jasmine_sprout.xml -O ~/hadk/.repo/local_manifests/jasmine_sprout.xml
 
 then sync using
 
