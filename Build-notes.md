@@ -66,8 +66,6 @@ rm vndservicemanager.rc
 
 wget https://github.com/sailfishos-oneplus5/droid-config-cheeseburger/raw/hybris-16.0/sparse/usr/libexec/droid-hybris/system/etc/init/vndservicemanager.rc
 
-and rebuild config packages using rpm/dhd/helpers/build_packages.sh -c     ???????
-
 nano vendor/xiaomi/wayne/Android.bp
 
 and remove module type "android_app_import"
