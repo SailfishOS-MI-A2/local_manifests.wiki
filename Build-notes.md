@@ -28,7 +28,7 @@ repo init -u git://github.com/mer-hybris/android.git -b hybris-16.0 --depth=1
 
 --depth=1 will save data
 
-wget https://github.com/SailfishOS-MI-A2/local_manifests/raw/master/jasmine_sprout.xml ~/hadk/.repo/local_manifests
+wget https://github.com/SailfishOS-MI-A2/local_manifests/raw/master/jasmine_sprout.xml -O ~/hadk/.repo/local_manifests
 
 then sync using
 
@@ -36,9 +36,7 @@ repo sync -j$( nproc --all ) --force-sync -c --no-clone-bundle --no-tags --optim
 
 5.3  Configure Mountpoint Information
 
-Visit: https://github.com/SailfishOS-MI-A2/hybris-boot/blob/master/fixup-mountpoints
-
-and copy from line 1287 to 1359 and add it to ~/hadk/hybris/hybris-boot/fixup-mountpoints.sh if jasmine_sprout mountpoints are not added
+rm -rf ~/hadk/hybris/hybris-boot && cd ~/hadk/hybris/ && git clone https://github.com/SailfishOS-MI-A2/hybris-boot
 
 5.4  Building Relevant Bits of your Android base
 
