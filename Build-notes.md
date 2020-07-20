@@ -80,9 +80,9 @@ void CameraService::loadSoundLocked(sound_kind kind) {
 
 5.5  Common Pitfalls:
 
-sdk-assistant create SailfishOS-3.3.0 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-latest-Sailfish_SDK_Tooling-i486.tar.7z
+sdk-assistant create SailfishOS-3.3.0 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-3.3.0.16-Sailfish_SDK_Tooling-i486.tar.7z
 
-sdk-assistant create xiaomi-jasmine_sprout-armv7hl http://releases.sailfishos.org/sdk/targets/Sailfish_OS-latest-Sailfish_SDK_Target-armv7hl.tar.7z
+sdk-assistant create xiaomi-jasmine_sprout-armv7hl http://releases.sailfishos.org/sdk/targets/Sailfish_OS-3.3.0.16-Sailfish_SDK_Target-armv7hl.tar.7z
 
 DO NOT USE THIS:
 
