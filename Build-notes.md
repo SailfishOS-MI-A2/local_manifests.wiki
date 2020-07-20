@@ -148,20 +148,15 @@ export EXTRA_NAME=-shouko
 
 ## Bugs:
 
-- Possibily more battery drain
+- Double tap to wake causes touch not to register after wakeup and reboot so it is disabled
 
-- Double tap to wake causes touch not to register after wakeup and reboot
+- Bluebinder starts to early and needs to be started manually again
 
-- Bluebinder starts to early and needs to be started manully again
-
-- Video recording breaks camera and user is forced to reboot if they want to use camera again
-
-- SSH over USB is broken if MTP is fixed
-
-- Some codecs don't work i.e. some telegram videos don't work at all
+- Some codecs don't work i.e. some telegram videos don't work at all (change made, yet to be tested)
 
 - When phone starts screen is black/blank. Also screen stays awake unless you press power button to suspend the phone and wake up the phone again.
 
 Others:
 
+- SSH over USB cannot be enabled if we enable MTP over USB
 - No bootanimation so that screen stays on boot splash during entire boot sequence? I am unsure if SFOS devices even have it.
