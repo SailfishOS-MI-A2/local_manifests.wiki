@@ -110,6 +110,10 @@ git clone https://github.com/piggz/sailfish-fpd-community.git hybris/mw/sailfish
 
 rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-biometry-fp.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-fake-crypt.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community
 
+For missing libncicore (needed by nfcd)
+
+rpm/dhd/helpers/build_packages.sh --mw=libncicore
+
 For Slot Switcher App
 
 rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/Switch-My-Slot-SailfishOS
