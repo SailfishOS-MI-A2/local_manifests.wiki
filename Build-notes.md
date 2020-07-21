@@ -136,7 +136,7 @@ rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/dummy
 
 If nfcd gives error about old libraries we can build old version
 
-rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/nfcd-frozen
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/nfcd
 
 If there is an error about missing RELEASE variable in ~/.hadk.env , add these to the file
 
