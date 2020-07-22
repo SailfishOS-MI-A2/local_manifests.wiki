@@ -154,11 +154,9 @@ export EXTRA_NAME=-shouko
 
 - Double tap to wake causes touch not to register after wakeup and reboot so it is disabled
 
-- Bluebinder starts to early and needs to be started manually again
-
 - Some codecs don't work i.e. some telegram videos don't work at all (change made, yet to be tested)
 
-- When phone starts screen is black/blank. Also screen stays awake unless you press power button to suspend the phone and wake up the phone again.
+- When phone starts screen is black/blank or just keeps showing default splash screen of device. Also screen stays awake unless you press power button to suspend the phone and wake up the phone again.
 
 Others:
 
