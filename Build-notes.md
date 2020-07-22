@@ -122,6 +122,10 @@ For ambience-holiday
 
 rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/ambience-holiday
 
+If there is an error about conflicting bluetooth files, try this and when prompted, type "yes"
+
+sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -m sdk-install -R zypper  install droid-config-$DEVICE-bluez5
+
 8.4  Building the Image with MIC
 
 In case there is an error about missing modprobe, run this
@@ -144,11 +148,13 @@ export RELEASE=3.3.0.16
 
 export EXTRA_NAME=-shouko
 
+If there is a weird error like this:
 
+Installation of droid-hal-jasmine_sprout-kernel-0.0.6-202007212008.armv7hl failed:
+Error: Subprocess failed. Error: RPM failed: error: unpacking of archive failed on file /boot/boot-initramfs.gz;5f17d8ad: cpio: open failed - File exists
+error: droid-hal-jasmine_sprout-kernel-0.0.6-202007212008.armv7hl: install failed
 
-
-
-
+Try this: sb2 -t xiaomi-jasmine_sprout-armv7hl -m sdk-install -R chmod 755 /boot
 
 ## Bugs:
 
