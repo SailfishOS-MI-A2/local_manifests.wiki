@@ -168,3 +168,22 @@ Others:
 
 - SSH over USB cannot be enabled if we enable MTP over USB
 - No bootanimation so that screen stays on boot splash during entire boot sequence? I am unsure if SFOS devices even have it.
+
+
+Notes about bluetooth:
+
+I speculate that building without the following commit:
+
+https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/1ed3a83f9e6afd4dc8390e5eccbd6982224188c7
+
+and doing the changes directly as stated in commit fixes bluetooth bug, this is probably an error related to sfos source itself.
+
+Notes about buggy video recording:
+
+I also speculate similar theory about video recording bug, if we don't pick the following commits while building:
+
+https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/a9ff552c2d295b8cfc582fb5f454da9dff9f92a3
+
+https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/19497c9730ffaee3fe2e02b33110edb2c929452b
+
+and install one or both of these packages manually on device, it simply makes video recording possible.
