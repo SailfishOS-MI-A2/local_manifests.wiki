@@ -176,7 +176,7 @@ I speculate that building without the following commit:
 
 https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/1ed3a83f9e6afd4dc8390e5eccbd6982224188c7
 
-and doing the changes directly as stated in commit fixes bluetooth bug, this is probably an error related to sfos source itself.
+and doing the changes directly on device i.e. setting up a systemd service manually as stated in commit fixes bluetooth bug, this is probably an error related to sfos source itself.
 
 Notes about buggy video recording:
 
