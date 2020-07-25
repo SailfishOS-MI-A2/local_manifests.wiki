@@ -6,7 +6,13 @@ After running:
 
 ubu-chroot -r $PLATFORM_SDK_ROOT/sdks/ubuntu
 
+The ubuntu chroot is outdated so if you try to refresh the repos you will get a gpg error. run:
+`sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys A1715D88E1DF1F24` 
+then:
+`sudo apt update`
+
 You need to install imagemagick and ccache. You may want to install nano and wget as well.
+`sudo apt install imagemagick ccache nano wget`
 
 5.1  Checking out Source of the Android base
 
