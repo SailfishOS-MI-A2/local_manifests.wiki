@@ -63,17 +63,12 @@ hybris-patches/apply-patches.sh --mb
 
 cd hybris/droid-configs/sparse/usr/libexec/droid-hybris/system/etc/init
 
-rm disabled_services.rc
-
-wget https://github.com/sailfishos-oneplus5/droid-config-cheeseburger/raw/hybris-16.0/sparse/usr/libexec/droid-hybris/system/etc/init/disabled_services.rc
-
-rm hwservicemanager.rc
-
-wget https://github.com/sailfishos-oneplus5/droid-config-cheeseburger/raw/hybris-16.0/sparse/usr/libexec/droid-hybris/system/etc/init/hwservicemanager.rc
-
-rm vndservicemanager.rc
-
-wget https://github.com/sailfishos-oneplus5/droid-config-cheeseburger/raw/hybris-16.0/sparse/usr/libexec/droid-hybris/system/etc/init/vndservicemanager.rc
+```
+for file in disabled_services.rc hwservicemanager.rc vndservicemanager.rc; do
+    rm $file
+    wget https://github.com/sailfishos-oneplus5/droid-config-cheeseburger/raw/hybris-16.0/sparse/usr/libexec/droid-hybris/system/etc/init/$file
+done
+```
 
 nano vendor/xiaomi/wayne/Android.bp
 
