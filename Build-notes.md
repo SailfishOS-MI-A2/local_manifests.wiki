@@ -140,7 +140,7 @@ If there is an error about missing dummy_netd:
 
 repo problem: nothing provides dummy_netd needed by pattern:jolla-hw-adaptation-jasmine_sprout-1-202007012102.noarch
 
-rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/dummy_netd
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/dummy_netd
 
 If nfcd gives error about old libraries we can build old version
 
