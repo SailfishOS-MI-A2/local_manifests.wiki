@@ -162,6 +162,8 @@ Try this: sb2 -t xiaomi-jasmine_sprout-armv7hl -m sdk-install -R chmod 755 /boot
 
 ## Bugs:
 
+- Bluetooth and Video recording are kind of broken
+
 - Double tap to wake causes touch not to register after wakeup and reboot so it is disabled
 
 - Some codecs don't work i.e. some telegram videos don't work at all (change made, yet to be tested)
@@ -178,16 +180,22 @@ Notes about bluetooth:
 
 I speculate that building without the following commit:
 
-https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/1ed3a83f9e6afd4dc8390e5eccbd6982224188c7
+https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/2e36b29ce520afb7591e240028df97eb86c621d1
 
 and doing the changes directly on device i.e. setting up a systemd service manually as stated in commit fixes bluetooth bug, this is probably an error related to sfos source itself.
 
+You can try the below command to try fixing bluetooth on your device but your mileage may vary... 
+
+curl -o droid-post-startup.service https://raw.githubusercontent.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/2e36b29ce520afb7591e240028df97eb86c621d1/sparse/lib/systemd/system/droid-post-startup.service && curl -o droid-post-startup.service https://raw.githubusercontent.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/2e36b29ce520afb7591e240028df97eb86c621d1/sparse/lib/systemd/system/graphical.target.wants/droid-post-startup.service && curl -o droid-post-startup.sh https://raw.githubusercontent.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/2e36b29ce520afb7591e240028df97eb86c621d1/sparse/usr/bin/droid/droid-post-startup.sh && devel-su mv droid-post-startup.service /lib/systemd/system/ && devel-su droid-post-startup.service /lib/systemd/system/graphical.target.wants/ && devel-su mv droid-post-startup.sh /usr/bin/droid/ && chmod +x /usr/bin/droid/droid-post-startup.sh && devel-su systemctl enable bluetooth.service && reboot
+
 Notes about buggy video recording:
 
-I also speculate similar theory about video recording bug, if we don't pick the following commits while building:
+I also speculate similar theory about video recording bug, if we don't pick the following commit while building:
 
-https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/a9ff552c2d295b8cfc582fb5f454da9dff9f92a3
+https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/bf34ae16f867c8e8c89e577dbcd503a7608e8bfe
 
-https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/19497c9730ffaee3fe2e02b33110edb2c929452b
+and install one or both of these packages manually on device, it sometimes makes video recording possible.
 
-and install one or both of these packages manually on device, it simply makes video recording possible.
+devel-su zypper in audiosystem-passthrough-dummy-af
+
+and then try entering 3 or 2 and enter
