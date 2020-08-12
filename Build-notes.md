@@ -146,6 +146,16 @@ If nfcd gives error about old libraries we can build old version
 
 rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/nfcd
 
+If there is an error with  libnciplugin, old version can be installed
+
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/libnciplugin
+
+Missing sailfish-connman-plugin-suspend can be installed with
+
+rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/sailfish-connman-plugin-suspend
+
+libdbuslogserver-gio "MIGHT" be needed to be installed with zypper as well (or may not) (sudo zypper in libdbuslogserver-gio)
+
 If there is an error about missing RELEASE variable in ~/.hadk.env , add these to the file
 
 export RELEASE=3.3.0.16
