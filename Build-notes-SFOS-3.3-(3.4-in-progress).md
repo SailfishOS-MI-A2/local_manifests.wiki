@@ -78,10 +78,6 @@ cd system/update_engine/
 
 wget https://raw.githubusercontent.com/sailfish-oneplus6/android_system_update_engine/a0a496d401bd4553e4d6d44f4df924f722bd670e/dbus-constants.h
 
-Remove "kind" parameter from frameworks/av/services/camera/libcameraservice/CameraService.cpp
-
-void CameraService::loadSoundLocked(sound_kind kind) {
-
 5.5  Common Pitfalls:
 
 sdk-assistant create SailfishOS-3.3.0 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-3.3.0.16-Sailfish_SDK_Tooling-i486.tar.7z
