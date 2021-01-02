@@ -80,13 +80,13 @@ wget https://raw.githubusercontent.com/sailfish-oneplus6/android_system_update_e
 
 5.5  Common Pitfalls:
 
-sdk-assistant create SailfishOS-3.3.0 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-3.3.0.16-Sailfish_SDK_Tooling-i486.tar.7z
+sdk-assistant create SailfishOS-3.4.0 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-3.4.0.24-Sailfish_SDK_Tooling-i486.tar.7z
 
-sdk-assistant create xiaomi-jasmine_sprout-armv7hl http://releases.sailfishos.org/sdk/targets/Sailfish_OS-3.3.0.16-Sailfish_SDK_Target-armv7hl.tar.7z
+sdk-assistant create xiaomi-jasmine_sprout-armv7hl http://releases.sailfishos.org/sdk/targets/Sailfish_OS-3.4.0.24-Sailfish_SDK_Target-armv7hl.tar.7z
 
 DO NOT USE THIS:
 
-sdk-manage target install xiaomi-jasmine_sprout-armv7hl http://releases.sailfishos.org/sdk/targets/Sailfish_OS-latest-Sailfish_SDK_Target-armv7hl.tar.7z --tooling SailfishOS-3.3.0 --tooling-url http://releases.sailfishos.org/sdk/targets/Sailfish_OS-latest-Sailfish_SDK_Tooling-i486.tar.7z
+sdk-manage target install xiaomi-jasmine_sprout-armv7hl http://releases.sailfishos.org/sdk/targets/Sailfish_OS-latest-Sailfish_SDK_Target-armv7hl.tar.7z --tooling SailfishOS-3.4.0 --tooling-url http://releases.sailfishos.org/sdk/targets/Sailfish_OS-latest-Sailfish_SDK_Tooling-i486.tar.7z
 
 If you do so, for some reason, "sb2 -t $VENDOR-$DEVICE-$PORT_ARCH gcc main.c -o test" does not work
 
@@ -154,7 +154,7 @@ libdbuslogserver-gio "MIGHT" be needed to be installed with zypper as well (or m
 
 If there is an error about missing RELEASE variable in ~/.hadk.env , add these to the file
 
-export RELEASE=3.3.0.16
+export RELEASE=3.4.0.24
 
 export EXTRA_NAME=-shouko
 
@@ -172,31 +172,19 @@ Try this: sb2 -t xiaomi-jasmine_sprout-armv7hl -m sdk-install -R chmod 755 /boot
 
 - Double tap to wake causes touch not to register after wakeup and reboot so it is disabled
 
-- Some codecs don't work i.e. some telegram videos don't work at all (change made, yet to be tested)
+- Some codecs don't work
 
 - When phone starts screen is black/blank or just keeps showing default splash screen of device. Also screen stays awake unless you press power button to suspend the phone and wake up the phone again.
 
 Others:
 
-- SSH over USB cannot be enabled if we enable MTP over USB
+- SSH over USB cannot be enabled if we enable MTP over USB ???
 - No bootanimation so that screen stays on boot splash during entire boot sequence? I am unsure if SFOS devices even have it.
 
 
-Notes about bluetooth:
-
-I speculate that building without the following commit:
-
-https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/2e36b29ce520afb7591e240028df97eb86c621d1
-
-and doing the changes directly on device i.e. setting up a systemd service manually as stated in commit fixes bluetooth bug, this is probably an error related to sfos source itself.
-
-You can try the below command to try fixing bluetooth on your device but your mileage may vary... 
-
-curl -o droid-post-startup.service https://raw.githubusercontent.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/2e36b29ce520afb7591e240028df97eb86c621d1/sparse/lib/systemd/system/droid-post-startup.service && curl -o droid-post-startup.service https://raw.githubusercontent.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/2e36b29ce520afb7591e240028df97eb86c621d1/sparse/lib/systemd/system/graphical.target.wants/droid-post-startup.service && curl -o droid-post-startup.sh https://raw.githubusercontent.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/2e36b29ce520afb7591e240028df97eb86c621d1/sparse/usr/bin/droid/droid-post-startup.sh && devel-su mv droid-post-startup.service /lib/systemd/system/ && devel-su droid-post-startup.service /lib/systemd/system/graphical.target.wants/ && devel-su mv droid-post-startup.sh /usr/bin/droid/ && chmod +x /usr/bin/droid/droid-post-startup.sh && devel-su systemctl enable bluetooth.service && reboot
-
 Notes about buggy video recording:
 
-I also speculate similar theory about video recording bug, if we don't pick the following commit while building:
+If we don't pick the following commit while building:
 
 https://github.com/SailfishOS-MI-A2/droid-config-jasmine_sprout/commit/bf34ae16f867c8e8c89e577dbcd503a7608e8bfe
 
