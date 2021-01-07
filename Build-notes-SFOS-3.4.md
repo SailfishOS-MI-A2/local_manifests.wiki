@@ -171,8 +171,9 @@ Try this: sb2 -t xiaomi-jasmine_sprout-armv7hl -m sdk-install -R chmod 755 /boot
 
 aarch64:
 
+- Didn't manage to get it to boot yet.
 - For aarch64, use aarch64 branch for droid-config
-- MIC tool will fail! You will need to remove common repo from .ks file (~/hadk) and make the file read only afterwards for it to be successful!
+- MIC tool will fail! You will need to remove common repo from .ks file (~/hadk/Jolla-@RELEASE@-jasmine_sprout-@ARCH@.ks) and make the file read only afterwards for it to be successful!
 
 ## Bugs:
 
