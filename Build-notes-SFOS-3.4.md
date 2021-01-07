@@ -150,6 +150,9 @@ Missing sailfish-connman-plugin-suspend can be installed with
 
 rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/sailfish-connman-plugin-suspend
 
+* Downgrade sensorfw plugin to 0.11.9 (I have a fork of it), then build it: [FOR BROKEN SENSORS ISSUE]
+'rpm/dhd/helpers/build_packages.sh -oD -b hybris/mw/sensorfw -s rpm/sensorfw-qt5-binder.spec' for hybris-16
+
 libdbuslogserver-gio "MIGHT" be needed to be installed with zypper as well (or may not) (sudo zypper in libdbuslogserver-gio)
 
 If there is an error about missing RELEASE variable in ~/.hadk.env , add these to the file
@@ -165,6 +168,11 @@ Error: Subprocess failed. Error: RPM failed: error: unpacking of archive failed 
 error: droid-hal-jasmine_sprout-kernel-0.0.6-202007212008.armv7hl: install failed
 
 Try this: sb2 -t xiaomi-jasmine_sprout-armv7hl -m sdk-install -R chmod 755 /boot
+
+aarch64:
+
+- For aarch64, use aarch64 branch for droid-config
+- MIC tool will fail! You will need to remove common repo from .ks file (~/hadk) and make the file read only afterwards for it to be successful!
 
 ## Bugs:
 
