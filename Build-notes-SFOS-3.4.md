@@ -51,15 +51,7 @@ rm -rf ~/hadk/hybris/hybris-boot && cd ~/hadk/hybris/ && git clone https://githu
 
 Before doing anything, run the following commands:
 
-cd $ANDROID_ROOT/external
-
-rm -rf libhybris
-
-git clone --recurse-submodules https://github.com/mer-hybris/libhybris.git
-
-cd $ANDROID_ROOT
-
-hybris-patches/apply-patches.sh --mb
+cd $ANDROID_ROOT/external && rm -rf libhybris && git clone --recurse-submodules https://github.com/mer-hybris/libhybris.git && cd $ANDROID_ROOT && hybris-patches/apply-patches.sh --mb
 
 cd hybris/droid-configs/sparse/usr/libexec/droid-hybris/system/etc/init
 
@@ -69,10 +61,6 @@ for file in disabled_services.rc hwservicemanager.rc vndservicemanager.rc; do
     wget https://github.com/sailfishos-oneplus5/droid-config-cheeseburger/raw/hybris-16.0/sparse/usr/libexec/droid-hybris/system/etc/init/$file
 done
 ```
-
-nano vendor/xiaomi/wayne/Android.bp
-
-and remove module type "android_app_import"
 
 cd system/update_engine/
 
