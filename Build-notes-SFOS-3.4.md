@@ -161,6 +161,7 @@ aarch64:
 
 - Didn't manage to get it to boot yet.
 - For aarch64, use aarch64 branch for droid-config
+- Community fingerprint packages are not yet compatible with aarch64
 - MIC tool will fail! You will need to remove common repo from .ks file (~/hadk/Jolla-@RELEASE@-jasmine_sprout-@ARCH@.ks) and make the file read only afterwards for it to be successful!
 
 ## Bugs:
