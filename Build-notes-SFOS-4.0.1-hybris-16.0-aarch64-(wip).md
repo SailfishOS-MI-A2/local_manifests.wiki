@@ -37,4 +37,6 @@ If --gg gives error run the following commands block
 
 `sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -m sdk-install -R zypper in git && cd hybris/mw/gst-droid && git clean -x -f -d && git reset --hard 0.20201104.0 && cd ~/hadk && rpm/dhd/helpers/build_packages.sh -b hybris/mw/gst-droid && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/sailfishos/gmp-droid.git`
 
+[SDK]
+
 `rpm/dhd/helpers/build_packages.sh --mw=sailfish-connman-plugin-suspend && sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -R -msdk-install zypper in droid-config-$DEVICE -ofono-configs-mer && sb2 -t xiaomi-jasmine_sprout-aarch64 -m sdk-install -R chmod 755 /boot && rpm/dhd/helpers/build_packages.sh --version && rpm/dhd/helpers/build_packages.sh --mic && exit`
