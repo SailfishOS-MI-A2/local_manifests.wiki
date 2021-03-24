@@ -11,8 +11,8 @@ The ubuntu chroot is outdated so if you try to refresh the repos you will get a 
 then:
 `sudo apt update`
 
-You need to install imagemagick and ccache. You may want to install nano and wget as well.
-`sudo apt install imagemagick ccache nano wget`
+You need to install imagemagick and ccache. You may want to install nano and wget if you plan to edit and download files inside ubuntu chroot.
+`sudo apt install imagemagick ccache`
 
 5.1  Checking out Source of the Android base
 
