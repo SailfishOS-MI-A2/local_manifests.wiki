@@ -16,7 +16,7 @@
 
 [CHROOT]
 
-`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys A1715D88E1DF1F24 && sudo apt update && sudo apt full-upgrade && sudo apt install imagemagick ccache nano wget && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && source build/envsetup.sh && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
+`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys A1715D88E1DF1F24 && sudo apt update && sudo apt full-upgrade && sudo apt install imagemagick ccache nano wget && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && source build/envsetup.sh && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
 
 [SDK]
 
