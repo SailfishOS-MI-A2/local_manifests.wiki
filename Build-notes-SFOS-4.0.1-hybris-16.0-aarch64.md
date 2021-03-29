@@ -39,4 +39,4 @@ If --gg gives error run the following commands block
 
 [SDK]
 
-`rpm/dhd/helpers/build_packages.sh --mw=sailfish-connman-plugin-suspend && sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -R -msdk-install zypper in droid-config-$DEVICE -ofono-configs-mer && sb2 -t xiaomi-jasmine_sprout-aarch64 -m sdk-install -R chmod 755 /boot && rpm/dhd/helpers/build_packages.sh --version && rpm/dhd/helpers/build_packages.sh --mic && exit`
+`sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -R -msdk-install zypper in droid-config-$DEVICE -ofono-configs-mer && sb2 -t xiaomi-jasmine_sprout-aarch64 -m sdk-install -R chmod 755 /boot && rpm/dhd/helpers/build_packages.sh --version && rpm/dhd/helpers/build_packages.sh --mic && exit`
