@@ -1,4 +1,4 @@
-Note: Does not boots. Yet.
+Note: Does not builds. Yet.
 
 [HOST]
 
