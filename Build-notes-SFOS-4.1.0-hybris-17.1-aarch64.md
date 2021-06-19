@@ -16,6 +16,16 @@ Note: Does not builds. Yet.
 
 `sdk-assistant create SailfishOS-4.1.0 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.1.0.24-Sailfish_SDK_Tooling-i486.tar.7z && sdk-assistant create xiaomi-jasmine_sprout-aarch64 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.1.0.24-Sailfish_SDK_Target-aarch64.tar.7z && ubu-chroot -r $PLATFORM_SDK_ROOT/sdks/ubuntu`
 
+[Manual edit (Might write a patch for it in future)]
+
+`cd ~/hadk/build/soong/ui/build/paths/config.go`
+
+Under `var Configuration = map[string]PathConfig{` add the following entries
+
+`"cpio":     Allowed,`
+
+`"xmllint":  Allowed,`
+
 [CHROOT]
 
 `git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys A1715D88E1DF1F24 && sudo apt update && sudo apt full-upgrade && sudo apt install imagemagick ccache && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && source build/envsetup.sh && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
