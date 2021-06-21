@@ -34,13 +34,7 @@ Under `var Configuration = map[string]PathConfig{` add the following entries
 
 [SDK]
 
-`rpm/dhd/helpers/build_packages.sh --droid-hal && rpm/dhd/helpers/build_packages.sh --configs && rpm/dhd/helpers/build_packages.sh --mw=libncicore && rpm/dhd/helpers/build_packages.sh --mw=libgbinder && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/dummy_netd && rpm/dhd/helpers/build_packages.sh --mw=nfcd && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/Switch-My-Slot-SailfishOS && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/ambience-holiday && rpm/dhd/helpers/build_packages.sh --mw && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-biometry-fp.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-fake-crypt.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/sailfish-connman-plugin-suspend`
-
-`rpm/dhd/helpers/build_packages.sh --gg`
-
-If --gg gives error run the following commands block
-
-`sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -m sdk-install -R zypper in git && cd hybris/mw/gst-droid && git clean -x -f -d && git reset --hard 0.20201104.0 && cd ~/hadk && rpm/dhd/helpers/build_packages.sh -b hybris/mw/gst-droid && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/sailfishos/gmp-droid.git`
+`rpm/dhd/helpers/build_packages.sh --droid-hal && rpm/dhd/helpers/build_packages.sh --configs && rpm/dhd/helpers/build_packages.sh --mw=libncicore && rpm/dhd/helpers/build_packages.sh --mw=libgbinder && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/dummy_netd && rpm/dhd/helpers/build_packages.sh --mw=nfcd && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/Switch-My-Slot-SailfishOS && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/ambience-holiday && rpm/dhd/helpers/build_packages.sh --mw && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-biometry-fp.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-fake-crypt.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community && rpm/dhd/helpers/build_packages.sh --gg`
 
 [SDK]
 
