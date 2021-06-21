@@ -1,4 +1,4 @@
-Note: Does not builds. Yet.
+Note: Not tested yet.
 
 [HOST]
 
@@ -8,7 +8,7 @@ Note: Does not builds. Yet.
 
 [SDK]
 
-`sudo ssu domain sailfish && sudo zypper ref && sudo zypper in android-tools-hadk tar kmod && cat /etc/os-release && TARBALL=ubuntu-trusty-20180613-android-rootfs.tar.bz2 && curl -O https://releases.sailfishos.org/ubu/$TARBALL && UBUNTU_CHROOT=$PLATFORM_SDK_ROOT/sdks/ubuntu && sudo mkdir -p $UBUNTU_CHROOT && sudo tar --numeric-owner -xjf $TARBALL -C $UBUNTU_CHROOT && exit`
+`sudo ssu domain sailfish && sudo zypper ref && sudo zypper in android-tools-hadk tar kmod && cat /etc/os-release && TARBALL=ubuntu-focal-20210531-android-rootfs.tar.bz2 && curl -O https://releases.sailfishos.org/ubu/$TARBALL && UBUNTU_CHROOT=$PLATFORM_SDK_ROOT/sdks/ubuntu && sudo mkdir -p $UBUNTU_CHROOT && sudo tar --numeric-owner -xjf $TARBALL -C $UBUNTU_CHROOT && sudo sed -i 's/jessie/bullseye/g' /usr/bin/ubu-chroot && exit`
 
 [HOST]
 
@@ -30,8 +30,8 @@ Under `var Configuration = map[string]PathConfig{` add the following entries
 
 [CHROOT]
 
-`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys A1715D88E1DF1F24 && sudo apt update && sudo apt full-upgrade && sudo apt install imagemagick ccache && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && source build/envsetup.sh && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
+`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt update && sudo apt dist-upgrade && sudo apt install imagemagick ccache && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && source build/envsetup.sh && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
 
 [SDK]
 
-`rpm/dhd/helpers/build_packages.sh --droid-hal && rpm/dhd/helpers/build_packages.sh --configs && rpm/dhd/helpers/build_packages.sh --mw=libncicore && rpm/dhd/helpers/build_packages.sh --mw=libgbinder && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/mer-hybris/dummy_netd && rpm/dhd/helpers/build_packages.sh --mw=nfcd && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/Switch-My-Slot-SailfishOS && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/ambience-holiday && rpm/dhd/helpers/build_packages.sh --mw && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-biometry-fp.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-fake-crypt.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community && rpm/dhd/helpers/build_packages.sh --gg && sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -R -msdk-install zypper in droid-config-$DEVICE -ofono-configs-mer && sb2 -t xiaomi-jasmine_sprout-aarch64 -m sdk-install -R chmod 755 /boot && rpm/dhd/helpers/build_packages.sh --version && rpm/dhd/helpers/build_packages.sh --mic && exit`
+`rpm/dhd/helpers/build_packages.sh --droid-hal && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/sailfishos/yamui && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/Switch-My-Slot-SailfishOS && rpm/dhd/helpers/build_packages.sh --mw=https://github.com/SailfishOS-MI-A2/ambience-holiday && rpm/dhd/helpers/build_packages.sh --mw && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-biometry-fp.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community --spec=rpm/droid-fake-crypt.spec --do-not-install && rpm/dhd/helpers/build_packages.sh --build=hybris/mw/sailfish-fpd-community && rpm/dhd/helpers/build_packages.sh --gg && sb2 -t $VENDOR-$DEVICE-$PORT_ARCH -R -msdk-install zypper in droid-config-$DEVICE -ofono-configs-mer && sb2 -t xiaomi-jasmine_sprout-aarch64 -m sdk-install -R chmod 755 /boot && rpm/dhd/helpers/build_packages.sh --version && rpm/dhd/helpers/build_packages.sh --mic && exit`
