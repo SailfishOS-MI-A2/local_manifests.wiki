@@ -1,4 +1,4 @@
-Note: Not tested yet.
+Note: Not booting yet!
 
 [HOST]
 
