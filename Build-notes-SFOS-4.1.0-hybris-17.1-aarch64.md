@@ -30,6 +30,8 @@ Under `var Configuration = map[string]PathConfig{` add the following entries
 
 [CHROOT]
 
+If you get error regarding `sudo` you will need to add your username to `/etc/shadow`
+
 `git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt update && sudo apt dist-upgrade && sudo apt install cpio ccache imagemagick && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && source build/envsetup.sh && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
 
 [SDK]
