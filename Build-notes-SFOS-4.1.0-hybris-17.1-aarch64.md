@@ -16,7 +16,7 @@ Note: Not booting yet!
 
 [SDK]
 
-`sdk-assistant create SailfishOS-4.1.0 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.1.0.24-Sailfish_SDK_Tooling-i486.tar.7z && sdk-assistant create xiaomi-jasmine_sprout-aarch64 http://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.1.0.24-Sailfish_SDK_Target-aarch64.tar.7z && ubu-chroot -r $PLATFORM_SDK_ROOT/sdks/ubuntu`
+`wget http://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.1.0.24-Sailfish_SDK_Tooling-i486.tar.7z && wget http://releases.sailfishos.org/sdk/targets/Sailfish_OS-4.1.0.24-Sailfish_SDK_Target-aarch64.tar.7z && sdk-assistant create SailfishOS-4.1.0 Sailfish_OS-4.1.0.24-Sailfish_SDK_Tooling-i486.tar.7z && sdk-assistant create xiaomi-jasmine_sprout-aarch64 Sailfish_OS-4.1.0.24-Sailfish_SDK_Target-aarch64.tar.7z && ubu-chroot -r $PLATFORM_SDK_ROOT/sdks/ubuntu`
 
 [Manual edit (Might write a patch for it in future)]
 
