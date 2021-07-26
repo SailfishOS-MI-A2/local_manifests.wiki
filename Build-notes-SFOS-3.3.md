@@ -41,7 +41,7 @@ repo sync -j$( nproc --all ) --force-sync -c --no-clone-bundle --no-tags --optim
 
 5.3 Configure Mountpoint Information
 
-rm -rf ~/hadk/hybris/hybris-boot && cd ~/hadk/hybris/ && git clone https://github.com/SailfishOS-MI-A2/hybris-boot
+rm -rf ~/hadk/hybris/hybris-boot && cd ~/hadk/hybris/ && git clone https://github.com/SailfishOS-MI-A2/hybris-boot -b hybris-16.0
 
 5.4 Building Relevant Bits of your Android base
 
