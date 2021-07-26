@@ -31,7 +31,7 @@ Under `var Configuration = map[string]PathConfig{` add the following entries
 If you get error regarding `sudo` you will need to add your username to `/etc/shadow`. While you are in SDK, find out your username using `whoami` and append it to end of the file. The resulting line should look something like this `shou:*:18779:0:99999:7:::`. You can install `nano` using zypper while in SDK to edit the file, `sudo zypper in nano`.
 
 
-`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt update && sudo apt dist-upgrade && sudo apt install cpio ccache imagemagick && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && PLATFORM_VERSION=10 && PLATFORM_SECURITY_PATCH=2020-11-01 && source build/envsetup.sh && export USE_CCACHE=1 &&  && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
+`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt update && sudo apt dist-upgrade && sudo apt install cpio ccache imagemagick && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && PLATFORM_VERSION=10 && PLATFORM_SECURITY_PATCH=2020-11-01 && source build/envsetup.sh && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
 
 [SDK]
 
