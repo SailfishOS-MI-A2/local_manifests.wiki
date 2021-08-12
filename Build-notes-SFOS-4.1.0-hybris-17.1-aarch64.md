@@ -2,7 +2,7 @@ Note: Not booting yet!
 
 [HOST]
 
-`sudo apt update && sudo apt install python2 repo curl wget git && cd ~ && wget https://raw.githubusercontent.com/SailfishOS-MI-A2/env/aarch64/.hadk.env && wget https://github.com/SailfishOS-MI-A2/env/raw/aarch64/.mersdkubu.profile && wget https://github.com/SailfishOS-MI-A2/env/raw/aarch64/.mersdk.profile && export PLATFORM_SDK_ROOT=/srv/mer && curl -k -O https://releases.sailfishos.org/sdk/installers/latest/Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2 && sudo mkdir -p $PLATFORM_SDK_ROOT/sdks/sfossdk && sudo tar --numeric-owner -p -xjf Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2 -C $PLATFORM_SDK_ROOT/sdks/sfossdk && echo "export PLATFORM_SDK_ROOT=$PLATFORM_SDK_ROOT" >> ~/.bashrc && echo 'alias sfossdk=$PLATFORM_SDK_ROOT/sdks/sfossdk/mer-sdk-chroot' >> ~/.bashrc ; exec bash && echo 'PS1="PlatformSDK $PS1"' > ~/.mersdk.profile && echo '[ -d /etc/bash_completion.d ] && for i in /etc/bash_completion.d/*;do . $i;done'  >> ~/.mersdk.profile`
+`sudo apt update && sudo apt install python2 repo curl wget git -y && cd ~ && wget https://raw.githubusercontent.com/SailfishOS-MI-A2/env/aarch64/.hadk.env && wget https://github.com/SailfishOS-MI-A2/env/raw/aarch64/.mersdkubu.profile && wget https://github.com/SailfishOS-MI-A2/env/raw/aarch64/.mersdk.profile && export PLATFORM_SDK_ROOT=/srv/mer && curl -k -O https://releases.sailfishos.org/sdk/installers/latest/Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2 && sudo mkdir -p $PLATFORM_SDK_ROOT/sdks/sfossdk && sudo tar --numeric-owner -p -xjf Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2 -C $PLATFORM_SDK_ROOT/sdks/sfossdk && echo "export PLATFORM_SDK_ROOT=$PLATFORM_SDK_ROOT" >> ~/.bashrc && echo 'alias sfossdk=$PLATFORM_SDK_ROOT/sdks/sfossdk/mer-sdk-chroot' >> ~/.bashrc ; exec bash && echo 'PS1="PlatformSDK $PS1"' > ~/.mersdk.profile && echo '[ -d /etc/bash_completion.d ] && for i in /etc/bash_completion.d/*;do . $i;done'  >> ~/.mersdk.profile`
 
 `sfossdk`
 
@@ -31,7 +31,7 @@ Under `var Configuration = map[string]PathConfig{` add the following entries
 If you get error regarding `sudo` you will need to add your username to `/etc/shadow`. While you are in SDK, find out your username using `whoami` and append it to end of the file. The resulting line should look something like this `shou:*:18779:0:99999:7:::`. You can install `nano` using zypper while in SDK to edit the file, `sudo zypper in nano`.
 
 
-`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt update && sudo apt dist-upgrade && sudo apt install cpio ccache imagemagick && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
+`git config --global user.name "Shou" && git config --global user.email "shou@disroot.org" && sudo apt update && sudo apt dist-upgrade -y && sudo apt install cpio ccache imagemagick -y && sudo chown -R $USER $ANDROID_ROOT && cd $ANDROID_ROOT && export TEMPORARY_DISABLE_PATH_RESTRICTIONS=true && export USE_CCACHE=1 && breakfast jasmine_sprout && make -j$(nproc --all) hybris-hal droidmedia hybris-boot hybris-recovery libbiometry_fp_api_32 fake_crypt && hybris/mw/sailfish-fpd-community/rpm/copy-hal.sh && exit`
 
 [SDK]
 
