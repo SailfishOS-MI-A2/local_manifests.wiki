@@ -150,7 +150,7 @@ If there is an error about missing RELEASE variable in ~/.hadk.env , add these t
 
 export RELEASE=3.3.0.16
 
-export EXTRA_NAME=-shouko
+export EXTRA_NAME=-$(whoami)
 
 If there is a weird error like this:
 
